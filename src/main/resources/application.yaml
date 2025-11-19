@@ -10,9 +10,21 @@ spring:
         format_sql: true
     database-platform: org.hibernate.dialect.PostgreSQLDialect
   datasource:
-    url: jdbc:postgresql://localhost:5432/paiya
-    username: root
-    password: root
+    url: jdbc:postgresql://localhost:5433/paiya
+    username: postgres
+    password: postgres
     driver-class-name: org.postgresql.Driver
+  mail:
+    host: localhost
+    port: 1025
 server:
-  port: 9080
+  port: 9081
+jwt:
+  jwtExpirationMs: 86400000
+  jwtSecret: 0b65fa636af7aa3cb256886e744af046e57d735f2deef8fedd29f75b297cf08d6928b25ebd2b85cfe9535682291ef9e050f5b5b4236def8e4ebf860f9c9ef542
+logging:
+  level:
+    org.springframework.web: DEBUG
+    org.springframework.security: DEBUG
+    root: INFO
+    nitch_corp.paiya: DEBUG
