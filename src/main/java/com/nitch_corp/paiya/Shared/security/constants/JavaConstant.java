@@ -7,7 +7,7 @@ public class JavaConstant {
     public static final String OPTIONS_HTTP_METHOD = "OPTIONS";
 
     public final static String[] PUBLIC_URLS = {
-            API_BASE_URL + "/auth/**",
+            "/users/**",
             API_BASE_URL + "/public/**",
             "/swagger-ui/**",
             "/swagger-ui.html",
@@ -18,15 +18,15 @@ public class JavaConstant {
     };
 
     public final static String[] USER_URLS = {
-            API_BASE_URL + "/user/**"
+
     };
 
     public final static String[] ADMIN_URLS = {
-            API_BASE_URL + "/admin/**"
+
     };
 
     public final static String[] SUPER_ADMIN_URLS = {
-            API_BASE_URL + "/super-admin/**"
+
     };
 
 

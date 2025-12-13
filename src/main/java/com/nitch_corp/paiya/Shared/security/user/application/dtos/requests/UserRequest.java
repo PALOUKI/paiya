@@ -30,6 +30,12 @@ public record UserRequest(
         @NotNull(message = "Le mot de passe est obligatoire")
         String password,
 
+        @Pattern(
+                regexp = "USER|ADMIN|SUPER_ADMIN",
+                flags = Pattern.Flag.CASE_INSENSITIVE,
+                message = "Le rôle doit être soit USER, ADMIN, ou SUPER_ADMIN"
+        )
+        @NotNull(message = "Le rôle est obligatoire")
         String role,
 
         @NotNull(message = "Le pays est obligatoire")

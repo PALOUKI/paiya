@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code de connexion - Titan Afya</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            background-color: #2c5aa0;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .content {
+            padding: 30px 20px;
+        }
+        .welcome-text {
+            font-size: 18px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .code-section {
+            background-color: #f8f9fa;
+            border: 2px dashed #2c5aa0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin: 25px 0;
+        }
+        .code-label {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .connection-code {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c5aa0;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+        }
+        .info-section {
+            background-color: #e8f4fd;
+            border-left: 4px solid #2c5aa0;
+            padding: 15px 20px;
+            margin: 20px 0;
+        }
+        .info-title {
+            font-weight: bold;
+            color: #2c5aa0;
+            margin-bottom: 10px;
+        }
+        .country-details {
+            margin: 20px 0;
+        }
+        .detail-item {
+            margin: 8px 0;
+            color: #555;
+        }
+        .detail-label {
+            font-weight: bold;
+            color: #333;
+        }
+        .footer {
+            background-color: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #e9ecef;
+        }
+        .contact-info {
+            font-size: 14px;
+            color: #666;
+            margin-top: 15px;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #2c5aa0;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🏥 Paiya</h1>
+        <p>Plateforme de Gestion d'évènements</p>
+    </div>
+
+    <div class="content">
+        <div class="welcome-text">
+            <p>Bonjour,</p>
+            <p>Félicitations ! Vous êtes désormais inscrit et administrateur sur la plateforme Paiya.</p>
+        </div>
+
+        <div class="country-details">
+            <h3 style="color: #2c5aa0; border-bottom: 2px solid #2c5aa0; padding-bottom: 5px;">
+                📍 Informations du pays
+            </h3>
+            <div class="detail-item">
+                <span class="detail-label">Nom du pays :</span>
+                <span th:text="${nom}">Nom du pays</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Email de contact :</span>
+                <span th:text="${username}">email@pays.gov</span>
+            </div>
+        </div>
+
+        <div class="code-section">
+            <div class="code-label">🔑 Votre code de connexion unique</div>
+            <div class="connection-code" th:text="${password}">ABC-12345678</div>
+        </div>
+
+        <div class="info-section">
+            <div class="info-title">ℹ️ Comment utiliser ce code ?</div>
+            <p>Ce code de connexion vous permettra d'accéder aux fonctionnalités administratives sur la plateforme Paiya.</p>
+            <ul>
+                <li>Utilisez ce code pour vous connecter en tant qu'administrateur d'évènements</li>
+                <li>Gérez les institutions de santé de votre pays</li>
+                <li>Supervisez les activités de santé publique</li>
+                <li>Accédez aux statistiques et rapports nationaux</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="#" th:href="${lienCompte}" class="btn">
+                🚀 Accéder à la plateforme
+            </a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <h4 style="color: #2c5aa0; margin-bottom: 10px;">Besoin d'aide ?</h4>
+        <div class="contact-info">
+            <p><strong>Support Technique :</strong> <span th:text="${contactEmail}">support@titanaafya.com</span></p>
+            <p><strong>Documentation :</strong> Consultez notre guide d'administration</p>
+            <p><strong>Formation :</strong> Des sessions de formation sont disponibles</p>
+        </div>
+        <hr style="margin: 15px 0; border: 1px solid #e9ecef;">
+        <p style="font-size: 12px; color: #999; margin: 5px 0;">
+            © 2024 Paiya - Plateforme de Gestion d'événements<br>
+            Cet email a été envoyé automatiquement, merci de ne pas répondre directement.
+        </p>
+    </div>
+</div>
+</body>
+</html>

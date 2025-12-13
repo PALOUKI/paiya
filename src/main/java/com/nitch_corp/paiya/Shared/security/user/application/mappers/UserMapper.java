@@ -4,7 +4,9 @@ import com.nitch_corp.paiya.Shared.security.user.application.dtos.requests.UserR
 import com.nitch_corp.paiya.Shared.security.user.application.dtos.responses.UserResponse;
 import com.nitch_corp.paiya.Shared.security.user.domain.enums.TypeRole;
 import com.nitch_corp.paiya.Shared.security.user.domain.models.User;
+import lombok.AllArgsConstructor;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.util.Locale;
@@ -13,7 +15,11 @@ import java.util.UUID;
 @Component
 public class UserMapper {
 
-    private BCryptPasswordEncoder passwordEncoder;
+    private final PasswordEncoder passwordEncoder;
+
+    public UserMapper(PasswordEncoder passwordEncoder) {
+        this.passwordEncoder = passwordEncoder;
+    }
 
     public User toEntity(UserRequest request){
         if (request == null) {
@@ -27,8 +33,14 @@ public class UserMapper {
         user.setEmail(request.email());
         user.setCountry(request.country());
         user.setPassword(passwordEncoder.encode(request.password()));
-        user.setRole(TypeRole.valueOf(request.role().toUpperCase()));
-        user.setActif(false);
+
+        String requestedRole = request.role().toUpperCase();
+        user.setRole(TypeRole.valueOf(requestedRole));
+        if (requestedRole.equals("ADMIN") || requestedRole.equals("SUPER_ADMIN")){
+            user.setActif(true);
+        } else {
+            user.setActif(false);
+        }
         return user;
     }
 
