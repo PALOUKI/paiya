@@ -1,6 +1,28 @@
 version: "3.8"
 
 services:
+  paiya-app:
+    build:
+      context: .
+      network: host
+    container_name: paiya-app
+    ports:
+      - "9081:9081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://paiya-postgres:5432/paiya
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_MAIL_HOST: paiya-mailpit
+      SPRING_MAIL_PORT: 1025
+      SPRING_MAIL_USERNAME: contact@nitchcorp.tech
+      SPRING_MAIL_PASSWORD: Titanmail22@
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH: true
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE: true
+    volumes:
+      - /home/godbless/Documents/data:/var/lib/postgresql/data
+    depends_on:
+      - paiya-postgres
+      - paiya-mailpit
   paiya-adminer:
     image: adminer:standalone
     container_name: paiya-adminer
