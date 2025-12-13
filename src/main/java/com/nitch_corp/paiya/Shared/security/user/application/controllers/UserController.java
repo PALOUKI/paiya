@@ -39,6 +39,8 @@ public class UserController {
         return ResponseEntity.ok(userService.createUser(request));
     }
 
+
+
     @PostMapping("/login")
     @Operation(summary = "Authenticate user", description = "Authenticates a user and returns JWT token")
     @ApiResponses(
