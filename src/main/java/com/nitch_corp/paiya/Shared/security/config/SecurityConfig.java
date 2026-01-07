@@ -46,7 +46,7 @@ public class SecurityConfig {
                         // URLs publiques (sans auth)
                         .requestMatchers(JavaConstant.PUBLIC_URLS).permitAll()
                         // URLs SUPER ADMIN
-                        .requestMatchers(JavaConstant.ADMIN_URLS).hasAnyRole("ADMIN")
+                        .requestMatchers(JavaConstant.ADMIN_EVENT_URLS).hasAnyRole("ADMIN_EVENT")
                         //URLs ADMIN
                         .requestMatchers(JavaConstant.SUPER_ADMIN_URLS).hasRole("SUPER_ADMIN")
                         //URLs USER

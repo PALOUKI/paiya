@@ -12,9 +12,9 @@ spring:
           autocommit: true #Permet de ne pas avoir de problème de transaction(d'éviter le read only)
     database-platform: org.hibernate.dialect.PostgreSQLDialect
   datasource:
-    url: jdbc:postgresql://localhost:5433/paiya
+    url: jdbc:postgresql://localhost:5432/paiya
     username: postgres
-    password: postgres
+    password: Azerty1234@
     driver-class-name: org.postgresql.Driver
   #mail configuration
   mail:
@@ -36,6 +36,9 @@ spring:
       path: /v3/api-docs
     show-actuator: true
 
+# Configuration du stockage de fichiers local
+file:
+  upload-dir: uploads
 
 server:
   port: 9081

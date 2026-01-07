@@ -36,7 +36,7 @@ public class UserMapper {
 
         String requestedRole = request.role().toUpperCase();
         user.setRole(TypeRole.valueOf(requestedRole));
-        if (requestedRole.equals("ADMIN") || requestedRole.equals("SUPER_ADMIN")){
+        if (requestedRole.equals("ADMIN_EVENT") || requestedRole.equals("SUPER_ADMIN")){
             user.setActif(true);
         } else {
             user.setActif(false);

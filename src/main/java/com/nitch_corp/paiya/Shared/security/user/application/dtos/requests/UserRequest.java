@@ -31,7 +31,7 @@ public record UserRequest(
         String password,
 
         @Pattern(
-                regexp = "USER|ADMIN|SUPER_ADMIN",
+                regexp = "USER|ADMIN_EVENT|SUPER_ADMIN",
                 flags = Pattern.Flag.CASE_INSENSITIVE,
                 message = "Le rôle doit être soit USER, ADMIN, ou SUPER_ADMIN"
         )

@@ -12,10 +12,12 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedBy;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+import org.springframework.modulith.NamedInterface;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
+@NamedInterface
 @MappedSuperclass
 @EntityListeners(AuditingEntityListener.class)
 @Getter
@@ -33,7 +35,7 @@ public abstract class BaseEntity implements Serializable {
     @Column(updatable = false, length = 36)
     @CreatedDate
     @CreationTimestamp
-    private LocalDateTime createdAt;
+    private LocalDateTime dateCreated;
 
     @Column(length = 36)
     @LastModifiedDate

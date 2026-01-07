@@ -8,6 +8,13 @@ public class JavaConstant {
 
     public final static String[] PUBLIC_URLS = {
             "/users/**",
+            "/api/events/**",
+            "/api/purchased_ticket/**",
+            "/api/test/qrcode/**",
+            "/api/ticket_template/**",
+            "/api/votes/**",
+            "/api/test/qrcode/**",
+            "/files/**",
             API_BASE_URL + "/public/**",
             "/swagger-ui/**",
             "/swagger-ui.html",
@@ -21,7 +28,7 @@ public class JavaConstant {
 
     };
 
-    public final static String[] ADMIN_URLS = {
+    public final static String[] ADMIN_EVENT_URLS = {
 
     };
 
