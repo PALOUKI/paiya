@@ -1,0 +1,1 @@
+package com.nitch_corp.paiya.shared.securite.mailling.dto;

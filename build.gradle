@@ -51,8 +51,7 @@ dependencies {
     runtimeOnly("io.jsonwebtoken:jjwt-impl:0.13.0")
     runtimeOnly("io.jsonwebtoken:jjwt-jackson:0.13.0")
 
-    // File Processing - MinIO removed, using local storage instead
-    // implementation 'io.minio:minio:8.5.7'
+    // File Processing
     implementation 'org.apache.tika:tika-core:2.9.0'
 
     // QR Code Generation

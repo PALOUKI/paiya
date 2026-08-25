@@ -1,0 +1,657 @@
+POST /api/user/register
+request
+{
+  "firstName": "user",
+  "lastName": "user",
+  "phone": "+256300137624837",
+  "email": "user2@gmail.com",
+  "password": "azerty1234@",
+  "role": "USER",
+  "country": "Togo"
+}
+response
+{
+  "trackingId": "84dd15d4-6ab3-4910-8fb6-4828429d2050",
+  "firstName": "user",
+  "lastName": "user",
+  "phone": "+256300137624837",
+  "email": "user2@gmail.com",
+  "actif": true,
+  "role": "USER",
+  "country": "Togo"
+}
+
+POST /api/user/login
+request
+{
+  "email": "user2@gmail.com",
+  "password": "azerty1234@"
+}
+response
+{
+  "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyMkBnbWFpbC5jb20iLCJpYXQiOjE3ODM4OTI5MTUsImV4cCI6MTc4Mzk3OTMxNX0.bReyULmcUSWP0Zxf0dVYa1Hj4i9Ejc23j8lWwoXJZ2U",
+  "refreshToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyMkBnbWFpbC5jb20iLCJpYXQiOjE3ODM4OTI5MTUsImV4cCI6MTc4NDQ5NzcxNX0.Tdc8-wFfE33NTFIUcZ2n4Nswinl7tJ_ud8xfTUcwDKw",
+  "type": "Bearer",
+  "id": 26,
+  "firstName": "user",
+  "lastName": "user",
+  "phone": "+256300137624837",
+  "email": "user2@gmail.com",
+  "roles": "USER",
+  "rolesList": [
+    "ROLE_USER"
+  ],
+  "trackingId": "84dd15d4-6ab3-4910-8fb6-4828429d2050",
+  "actif": true,
+  "country": "Togo"
+}
+
+PATCH /api/user/profile/{trackingId}
+Update user profile
+{
+  "firstName": "string",
+  "lastName": "string",
+  "phone": "string",
+  "country": "string"
+}
+PATCH /api/user/password/{trackingId}
+Update user password
+{
+  "oldPassword": "string",
+  "newPassword": "string"
+}
+
+
+POST /api/user/refresh
+request
+{
+  "refreshToken": "string"
+}
+
+response
+{
+  "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyMkBnbWFpbC5jb20iLCJpYXQiOjE3ODM4OTM0OTUsImV4cCI6MTc4Mzk3OTg5NX0.Yh80C7vtleJESxqsbtACsp6o0rwTVoOtLP_VsCfAP8U",
+  "refreshToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyMkBnbWFpbC5jb20iLCJpYXQiOjE3ODM4OTM0OTUsImV4cCI6MTc4NDQ5ODI5NX0.QPIor8SJu93CuWaOAB5kLtNOyeqCFSZ7aNkFU1stnJQ",
+  "type": "Bearer",
+  "id": 26,
+  "firstName": "user",
+  "lastName": "user",
+  "phone": "+256300137624837",
+  "email": "user2@gmail.com",
+  "roles": "USER",
+  "rolesList": [
+    "ROLE_USER"
+  ],
+  "trackingId": "84dd15d4-6ab3-4910-8fb6-4828429d2050",
+  "actif": true,
+  "country": "Togo"
+}
+
+GET /events/all (public)
+{
+  "page": 0,
+  "size": 13,
+  "sort": [
+    ""
+  ]
+}
+
+
+{
+  "content": [
+    {
+      "startDateTime": "2023-10-27 10:00",
+      "endDateTime": "2023-11-27 10:00",
+      "images": [],
+      "uuid": "3ee23480-e27c-4e5f-821f-1239cee89d51",
+      "name": "un évènement de la ca..",
+      "description": "voici une bonne dexription de l'évènement de la categorie musique. lorem ipsum dolor sit amet ",
+      "capacity": 90,
+      "city": "Lomé",
+      "category": {
+        "uuid": "18d0b885-af57-4070-8e5f-7936c64edad9",
+        "name": "musique"
+      },
+      "isFavorite": false,
+      "organizerId": "197463c5-1143-47fb-94f6-65067e74257f",
+      "organizerName": "event admin",
+      "organizerEmail": "eventadmin@gmail.com"
+    },
+    {
+      "startDateTime": "2023-10-27 10:00",
+      "endDateTime": "2023-11-27 10:00",
+      "images": [
+        "http://161.97.110.189:9000/titan-core/IMAGE/github1.png"
+      ],
+      "uuid": "52f1b407-1788-4194-8654-82d2cc65c55b",
+      "name": "un évènement de la cat musique",
+      "description": "voici une bonne dexription de l'évènement de la categorie musique. lorem ipsum dolor sit amet ",
+      "capacity": 90,
+      "city": "Lomé",
+      "latitude": 8,
+      "longitude": 7,
+      "category": {
+        "uuid": "18d0b885-af57-4070-8e5f-7936c64edad9",
+        "name": "musique"
+      },
+      "isFavorite": false,
+      "organizerId": "197463c5-1143-47fb-94f6-65067e74257f",
+      "organizerName": "event admin",
+      "organizerEmail": "eventadmin@gmail.com"
+    },
+    {
+      "startDateTime": "2026-04-10 13:39",
+      "endDateTime": "2026-04-10 13:39",
+      "images": [
+        "http://161.97.110.189:9000/titan-core/IMAGE/m.png"
+      ],
+      "uuid": "9ef67817-9264-47dc-b37b-13bf60771e7b",
+      "name": "AFRO",
+      "description": "voilà une description de l évènement",
+      "capacity": 50,
+      "isFavorite": false,
+      "organizerId": "31fedfeb-7c29-4191-b357-304db29297b2",
+      "organizerName": "Jace Jace",
+      "organizerEmail": "jace@gmail.com"
+    },
+    {
+      "startDateTime": "2026-01-12 12:00",
+      "endDateTime": "2026-01-12 13:00",
+      "images": [
+        "http://161.97.110.189:9000/titan-core/IMAGE/image_0.png"
+      ],
+      "uuid": "6130a3d7-d802-4246-8bdd-38abfd6760fc",
+      "name": "thgfbfg",
+      "description": "rgrthytjyukgih",
+      "capacity": 100,
+      "isFavorite": false,
+      "organizerId": "31c46956-675e-438c-aa87-4b601ee2c39a",
+      "organizerName": "gbn fer",
+      "organizerEmail": "string2@gmail.com"
+    }
+  ],
+  "pageable": {
+    "pageNumber": 0,
+    "pageSize": 13,
+    "sort": {
+      "sorted": false,
+      "unsorted": true,
+      "empty": true
+    },
+    "offset": 0,
+    "paged": true,
+    "unpaged": false
+  },
+  "totalPages": 1,
+  "totalElements": 4,
+  "last": true,
+  "first": true,
+  "numberOfElements": 4,
+  "size": 13,
+  "number": 0,
+  "sort": {
+    "sorted": false,
+    "unsorted": true,
+    "empty": true
+  },
+  "empty": false
+}
+
+GET /event-categories (public)
+{
+  "page": 0,
+  "size": 13,
+  "sort": [
+    ""
+  ]
+}
+{
+  "content": [
+    {
+      "uuid": "18d0b885-af57-4070-8e5f-7936c64edad9",
+      "name": "musique"
+    },
+    {
+      "uuid": "fb916454-c85f-4f00-8bc4-dbb1704e0ad2",
+      "name": "business"
+    },
+    {
+      "uuid": "4ab2ed34-8d21-4ba2-bb01-344d14032c79",
+      "name": "culture"
+    }
+  ],
+  "pageable": {
+    "pageNumber": 0,
+    "pageSize": 13,
+    "sort": {
+      "sorted": false,
+      "unsorted": true,
+      "empty": true
+    },
+    "offset": 0,
+    "paged": true,
+    "unpaged": false
+  },
+  "totalPages": 1,
+  "totalElements": 3,
+  "last": true,
+  "first": true,
+  "numberOfElements": 3,
+  "size": 13,
+  "number": 0,
+  "sort": {
+    "sorted": false,
+    "unsorted": true,
+    "empty": true
+  },
+  "empty": false
+}
+
+
+GET /ticket_template/getAllForOne/${trackingIdEvent} (public)
+{
+  "page": 0,
+  "size": 10,
+  "sort": [
+    ""
+  ]
+}
+
+{
+  "content": [
+    {
+      "trackingId": "8b9eeaa6-9199-4fad-b8e1-28017de4d318",
+      "type": "VVIP",
+      "price": 700,
+      "nombreTicketDisponible": 10,
+      "nombreTicketVendu": 5,
+      "nombreTicketRestant": 5,
+      "isAvailable": true,
+      "eventTrackingId": "3ee23480-e27c-4e5f-821f-1239cee89d51",
+      "creatorId": "197463c5-1143-47fb-94f6-65067e74257f"
+    }
+  ],
+  "pageable": {
+    "pageNumber": 0,
+    "pageSize": 10,
+    "sort": {
+      "sorted": false,
+      "unsorted": true,
+      "empty": true
+    },
+    "offset": 0,
+    "paged": true,
+    "unpaged": false
+  },
+  "totalPages": 1,
+  "totalElements": 1,
+  "last": true,
+  "first": true,
+  "numberOfElements": 1,
+  "size": 10,
+  "number": 0,
+  "sort": {
+    "sorted": false,
+    "unsorted": true,
+    "empty": true
+  },
+  "empty": false
+}
+
+POST /purchased_ticket/purchase (connecté)
+request: {
+  "buyerId": "40d3b302-cfdd-48e8-98b8-db4cc27aa8df",
+  "templateTrackingId": "8b9eeaa6-9199-4fad-b8e1-28017de4d318",
+  "nombreTicketAchete": 3
+}
+
+response: [
+  {
+    "ticketTrackingId": "b1e99b96-df9d-4924-9a0b-75d2dcf60c4f",
+    "buyerName": "PALOUKI Godbless",
+    "nombreTicketAchete": 1,
+    "qrCodeUrl": "http://161.97.110.189:9000/titan-core/IMAGE/qrcode_ticket_b1e99b96-df9d-4924-9a0b-75d2dcf60c4f_20260613_172236.png",
+    "voucherCode": "3EE2-VVI-D5JRJE-0613",
+    "status": "ACTIVE",
+    "type": "VVIP",
+    "prixUnitaire": 700,
+    "prixTotal": 700,
+    "eventTrackingId": "3ee23480-e27c-4e5f-821f-1239cee89d51"
+  },
+  {
+    "ticketTrackingId": "974754eb-11ff-4463-ac63-bf38f61d7b11",
+    "buyerName": "PALOUKI Godbless",
+    "nombreTicketAchete": 1,
+    "qrCodeUrl": "http://161.97.110.189:9000/titan-core/IMAGE/qrcode_ticket_974754eb-11ff-4463-ac63-bf38f61d7b11_20260613_172236.png",
+    "voucherCode": "3EE2-VVI-403F6N-0613",
+    "status": "ACTIVE",
+    "type": "VVIP",
+    "prixUnitaire": 700,
+    "prixTotal": 700,
+    "eventTrackingId": "3ee23480-e27c-4e5f-821f-1239cee89d51"
+  },
+  {
+    "ticketTrackingId": "adcaaf23-846e-4128-baf4-9d96876772ca",
+    "buyerName": "PALOUKI Godbless",
+    "nombreTicketAchete": 1,
+    "qrCodeUrl": "http://161.97.110.189:9000/titan-core/IMAGE/qrcode_ticket_adcaaf23-846e-4128-baf4-9d96876772ca_20260613_172236.png",
+    "voucherCode": "3EE2-VVI-LGZHDS-0613",
+    "status": "ACTIVE",
+    "type": "VVIP",
+    "prixUnitaire": 700,
+    "prixTotal": 700,
+    "eventTrackingId": "3ee23480-e27c-4e5f-821f-1239cee89d51"
+  }
+]
+
+GET /purchased_ticket/buyer/${buyerId}
+[
+  {
+    "ticketTrackingId": "715fba91-ae3d-4f3b-8fd9-3c21f45a8827",
+    "buyerName": "PALOUKI Godbless",
+    "nombreTicketAchete": 1,
+    "qrCodeUrl": "http://161.97.110.189:9000/titan-core/IMAGE/qrcode_ticket_715fba91-ae3d-4f3b-8fd9-3c21f45a8827_20260609_171206.png",
+    "voucherCode": "3EE2-VVI-ZDOK0Q-0609",
+    "status": "ACTIVE",
+    "type": "VVIP",
+    "prixUnitaire": 700,
+    "prixTotal": 1400,
+    "eventTrackingId": "3ee23480-e27c-4e5f-821f-1239cee89d51"
+  },
+  {
+    "ticketTrackingId": "b1e99b96-df9d-4924-9a0b-75d2dcf60c4f",
+    "buyerName": "PALOUKI Godbless",
+    "nombreTicketAchete": 1,
+    "qrCodeUrl": "http://161.97.110.189:9000/titan-core/IMAGE/qrcode_ticket_b1e99b96-df9d-4924-9a0b-75d2dcf60c4f_20260613_172236.png",
+    "voucherCode": "3EE2-VVI-D5JRJE-0613",
+    "status": "ACTIVE",
+    "type": "VVIP",
+    "prixUnitaire": 700,
+    "prixTotal": 700,
+    "eventTrackingId": "3ee23480-e27c-4e5f-821f-1239cee89d51"
+  },
+  {
+    "ticketTrackingId": "974754eb-11ff-4463-ac63-bf38f61d7b11",
+    "buyerName": "PALOUKI Godbless",
+    "nombreTicketAchete": 1,
+    "qrCodeUrl": "http://161.97.110.189:9000/titan-core/IMAGE/qrcode_ticket_974754eb-11ff-4463-ac63-bf38f61d7b11_20260613_172236.png",
+    "voucherCode": "3EE2-VVI-403F6N-0613",
+    "status": "ACTIVE",
+    "type": "VVIP",
+    "prixUnitaire": 700,
+    "prixTotal": 700,
+    "eventTrackingId": "3ee23480-e27c-4e5f-821f-1239cee89d51"
+  },
+  {
+    "ticketTrackingId": "adcaaf23-846e-4128-baf4-9d96876772ca",
+    "buyerName": "PALOUKI Godbless",
+    "nombreTicketAchete": 1,
+    "qrCodeUrl": "http://161.97.110.189:9000/titan-core/IMAGE/qrcode_ticket_adcaaf23-846e-4128-baf4-9d96876772ca_20260613_172236.png",
+    "voucherCode": "3EE2-VVI-LGZHDS-0613",
+    "status": "ACTIVE",
+    "type": "VVIP",
+    "prixUnitaire": 700,
+    "prixTotal": 700,
+    "eventTrackingId": "3ee23480-e27c-4e5f-821f-1239cee89d51"
+  }
+]
+
+POST /purchased_ticket/purchase (connecté)
+request
+{
+  "buyerId": "84dd15d4-6ab3-4910-8fb6-4828429d2050",
+  "templateTrackingId": "8b9eeaa6-9199-4fad-b8e1-28017de4d318",
+  "nombreTicketAchete": 1
+}
+response
+[
+  {
+    "ticketTrackingId": "b4196d80-d77d-4ee2-8181-2923a9e480cf",
+    "buyerName": "user user",
+    "nombreTicketAchete": 1,
+    "qrCodeUrl": "http://161.97.110.189:9000/titan-core/IMAGE/qrcode_ticket_b4196d80-d77d-4ee2-8181-2923a9e480cf_20260712_222032.png",
+    "voucherCode": "3EE2-VVI-D6RUFN-0712",
+    "status": "ACTIVE",
+    "type": "VVIP",
+    "prixUnitaire": 700,
+    "prixTotal": 700,
+    "eventTrackingId": "3ee23480-e27c-4e5f-821f-1239cee89d51"
+  }
+]
+
+GET /api/purchased_ticket/buyer/{buyerId}
+Récupérer les tickets achetés par un acheteur
+request
+{
+  "page": 0,
+  "size": 13,
+  "sort": [
+    ""
+  ]
+}
+response
+{
+  "content": [
+    {
+      "ticketTrackingId": "b4196d80-d77d-4ee2-8181-2923a9e480cf",
+      "buyerName": "user user",
+      "nombreTicketAchete": 1,
+      "qrCodeUrl": "http://161.97.110.189:9000/titan-core/IMAGE/qrcode_ticket_b4196d80-d77d-4ee2-8181-2923a9e480cf_20260712_222032.png",
+      "voucherCode": "3EE2-VVI-D6RUFN-0712",
+      "status": "ACTIVE",
+      "type": "VVIP",
+      "prixUnitaire": 700,
+      "prixTotal": 700,
+      "eventTrackingId": "3ee23480-e27c-4e5f-821f-1239cee89d51"
+    }
+  ],
+  "pageable": {
+    "pageNumber": 0,
+    "pageSize": 13,
+    "sort": {
+      "sorted": false,
+      "unsorted": true,
+      "empty": true
+    },
+    "offset": 0,
+    "paged": true,
+    "unpaged": false
+  },
+  "totalPages": 1,
+  "totalElements": 1,
+  "last": true,
+  "first": true,
+  "numberOfElements": 1,
+  "size": 13,
+  "number": 0,
+  "sort": {
+    "sorted": false,
+    "unsorted": true,
+    "empty": true
+  },
+  "empty": false
+}
+
+GET /purchased_ticket/event/${eventTrackingId}/buyer/${buyerTrackingId}
+liste des tickets acheté par un user pour un évènements
+request
+{
+  "page": 0,
+  "size": 2,
+  "sort": [
+    ""
+  ]
+}
+response
+{
+  "content": [
+    {
+      "ticketTrackingId": "b4196d80-d77d-4ee2-8181-2923a9e480cf",
+      "buyerName": "user user",
+      "nombreTicketAchete": 1,
+      "qrCodeUrl": "http://161.97.110.189:9000/titan-core/IMAGE/qrcode_ticket_b4196d80-d77d-4ee2-8181-2923a9e480cf_20260712_222032.png",
+      "voucherCode": "3EE2-VVI-D6RUFN-0712",
+      "status": "ACTIVE",
+      "type": "VVIP",
+      "prixUnitaire": 700,
+      "prixTotal": 700,
+      "eventTrackingId": "3ee23480-e27c-4e5f-821f-1239cee89d51"
+    }
+  ],
+  "pageable": {
+    "pageNumber": 0,
+    "pageSize": 2,
+    "sort": {
+      "sorted": false,
+      "unsorted": true,
+      "empty": true
+    },
+    "offset": 0,
+    "paged": true,
+    "unpaged": false
+  },
+  "totalPages": 1,
+  "totalElements": 1,
+  "last": true,
+  "first": true,
+  "numberOfElements": 1,
+  "size": 2,
+  "number": 0,
+  "sort": {
+    "sorted": false,
+    "unsorted": true,
+    "empty": true
+  },
+  "empty": false
+}
+
+response
+{
+  "content": [
+    {
+      "ticketTrackingId": "b4196d80-d77d-4ee2-8181-2923a9e480cf",
+      "buyerName": "user user",
+      "nombreTicketAchete": 1,
+      "qrCodeUrl": "http://161.97.110.189:9000/titan-core/IMAGE/qrcode_ticket_b4196d80-d77d-4ee2-8181-2923a9e480cf_20260712_222032.png",
+      "voucherCode": "3EE2-VVI-D6RUFN-0712",
+      "status": "ACTIVE",
+      "type": "VVIP",
+      "prixUnitaire": 700,
+      "prixTotal": 700,
+      "eventTrackingId": "3ee23480-e27c-4e5f-821f-1239cee89d51"
+    }
+  ],
+  "pageable": {
+    "pageNumber": 0,
+    "pageSize": 2,
+    "sort": {
+      "sorted": false,
+      "unsorted": true,
+      "empty": true
+    },
+    "offset": 0,
+    "paged": true,
+    "unpaged": false
+  },
+  "totalPages": 1,
+  "totalElements": 1,
+  "last": true,
+  "first": true,
+  "numberOfElements": 1,
+  "size": 2,
+  "number": 0,
+  "sort": {
+    "sorted": false,
+    "unsorted": true,
+    "empty": true
+  },
+  "empty": false
+}
+
+GET /api/purchased_ticket/{ticketTrackingId} Récupérer un ticket acheté par son ID
+
+
+
+/api/votes/allForOneEvent/{trackingIdEvent}
+Récupérer la liste des votes
+request
+{
+  "page": 0,
+  "size": 1,
+  "sort": [
+    ""
+  ]
+}
+
+response
+{
+  "content": [
+    {
+      "trackingId": "984eae59-e402-4eb4-9537-fee6e40dd20c",
+      "question": "voici la question 2",
+      "options": [
+        {
+          "trackingId": "564eccef-5c2e-44f2-bec5-bf1386737fc5",
+          "name": "Artiste très attendu"
+        },
+        {
+          "trackingId": "364b03fb-b2bc-4b13-ba6b-5698e1f92c09",
+          "name": "Lieu de l'évènement incroyable"
+        },
+        {
+          "trackingId": "b0a6d573-af65-4a9d-8066-76be8f701193",
+          "name": "Organisation premium"
+        }
+      ],
+      "statusVote": true,
+      "eventTrackingId": "6130a3d7-d802-4246-8bdd-38abfd6760fc",
+      "creatorId": "13e7181a-b954-4e14-8232-af70ae895a3e"
+    },
+    {
+      "trackingId": "c89e7eed-4640-4d10-bafb-0d15762f5c4e",
+      "question": "voici la question 1",
+      "options": [
+        {
+          "trackingId": "c92a442b-565d-434b-af4e-cdf0baab8645",
+          "name": "Artiste très attendu"
+        },
+        {
+          "trackingId": "bfb618d3-903b-42f1-a9af-3be9394869b0",
+          "name": "Lieu de l'évènement incroyable"
+        },
+        {
+          "trackingId": "8ab2be6b-4141-4602-91e2-6387bc4aeee3",
+          "name": "Organisation premium"
+        }
+      ],
+      "statusVote": true,
+      "eventTrackingId": "6130a3d7-d802-4246-8bdd-38abfd6760fc",
+      "creatorId": "13e7181a-b954-4e14-8232-af70ae895a3e"
+    }
+  ],
+  "pageable": {
+    "pageNumber": 0,
+    "pageSize": 2,
+    "sort": {
+      "sorted": false,
+      "unsorted": true,
+      "empty": true
+    },
+    "offset": 0,
+    "paged": true,
+    "unpaged": false
+  },
+  "totalPages": 2,
+  "totalElements": 3,
+  "last": false,
+  "first": true,
+  "numberOfElements": 2,
+  "size": 2,
+  "number": 0,
+  "sort": {
+    "sorted": false,
+    "unsorted": true,
+    "empty": true
+  },
+  "empty": false
+}

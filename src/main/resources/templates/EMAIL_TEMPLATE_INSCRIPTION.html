@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription Organisateur - Paiya</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background-color: #f97316; color: white; padding: 30px 20px; text-align: center; }
+        .header h1 { margin: 0; font-size: 28px; }
+        .content { padding: 30px 20px; }
+        .welcome-text { font-size: 16px; color: #333; line-height: 1.6; margin-bottom: 25px; }
+        .info-section { background-color: #fff7ed; border-left: 4px solid #f97316; padding: 15px 20px; margin: 20px 0; }
+        .detail-item { margin: 8px 0; color: #555; }
+        .detail-label { font-weight: bold; color: #333; }
+        .footer { background-color: #f8f9fa; padding: 20px; text-align: center; border-top: 1px solid #e9ecef; }
+        .btn { display: inline-block; background-color: #f97316; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; margin: 15px 0; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Paiya</h1>
+        <p>Plateforme de Gestion d'evenements</p>
+    </div>
+    <div class="content">
+        <div class="welcome-text">
+            <p>Bonjour <strong th:text="${nom}">Nom</strong>,</p>
+            <p>Merci pour votre inscription en tant qu'organisateur sur Paiya. Votre demande est en cours de validation par notre administrateur.</p>
+            <p>Vous recevrez un email de confirmation une fois votre compte active.</p>
+        </div>
+
+        <div class="info-section">
+            <p style="font-weight:bold; color:#f97316;">Vos identifiants de connexion :</p>
+            <div class="detail-item">
+                <span class="detail-label">Email :</span>
+                <span th:text="${username}">email@example.com</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Mot de passe :</span>
+                <span th:text="${password}">********</span>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="#" th:href="${lienCompte}" class="btn">Acceder a la plateforme</a>
+        </div>
+    </div>
+    <div class="footer">
+        <p style="font-size: 12px; color: #999; margin: 5px 0;">
+            &copy; 2025 Paiya - Plateforme de Gestion d'evenements<br>
+            Cet email a ete envoye automatiquement, merci de ne pas repondre directement.
+        </p>
+    </div>
+</div>
+</body>
+</html>
