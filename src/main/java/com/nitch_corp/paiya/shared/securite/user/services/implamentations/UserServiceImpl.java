@@ -150,6 +150,15 @@ public class UserServiceImpl implements UserService {
         user.setActif(etat);
         user = userRepository.save(user);
 
+        if (user.getRole() == TypeRole.ADMIN_EVENT && etat) {
+            try {
+                EmailRequest emailRequest = buildDefaultEmailRequest(user, null);
+                emailService.send(emailRequest, TitanEmailConstants.EMAIL_TEMPLATE_ACCOUNT_VALIDATION);
+            } catch (Exception e) {
+                log.warn("Email de validation non envoyé (service mail indisponible): {}", e.getMessage());
+            }
+        }
+
         return userMapper.toResponse(user);
     }
 
@@ -166,6 +175,16 @@ public class UserServiceImpl implements UserService {
         return userRepository.findByRole(typeRole).stream()
                 .map(userMapper::toResponse)
                 .toList();
+    }
+
+    @Override
+    public void deleteUser(UUID trackingId) {
+        User user = userRepository.findByTrackingId(trackingId)
+                .orElseThrow(() -> new RuntimeException("User not found with trackingId: " + trackingId));
+        if (user.getRole() == TypeRole.TITAN_ADMIN) {
+            throw new IllegalArgumentException("Impossible de supprimer un TITAN_ADMIN");
+        }
+        userRepository.delete(user);
     }
 
 

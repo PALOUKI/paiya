@@ -97,9 +97,21 @@ export const useAdminStore = defineStore('admin', {
     async deleteEvent(trackingId: string) {
       try {
         await adminService.deleteEvent(trackingId)
-        this.events = this.events.filter(e => e.trackingId !== trackingId)
+        this.events = this.events.filter(e => e.uuid !== trackingId)
       } catch (err: any) {
         this.error = err.response?.data?.message || 'Erreur suppression événement'
+        throw err
+      }
+    },
+
+    async deleteUser(trackingId: string) {
+      try {
+        await adminService.deleteUser(trackingId)
+        this.users = this.users.filter(u => u.trackingId !== trackingId)
+        this.organizers = this.organizers.filter(o => o.trackingId !== trackingId)
+        this.pendingOrganizers = this.organizers.filter(o => !o.actif)
+      } catch (err: any) {
+        this.error = err.response?.data?.message || 'Erreur suppression utilisateur'
         throw err
       }
     }

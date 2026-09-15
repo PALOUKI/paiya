@@ -51,6 +51,12 @@ const router = createRouter({
       component: () => import('../views/OrganizerDashboard.vue'),
       meta: { requiresAuth: true },
     },
+    {
+      path: '/dashboard/events',
+      name: 'organizer-events',
+      component: () => import('../views/organizer/OrganizerEvents.vue'),
+      meta: { requiresAuth: true },
+    },
     // Admin routes
     {
       path: '/admin',
@@ -74,6 +80,12 @@ const router = createRouter({
       path: '/admin/users',
       name: 'admin-users',
       component: () => import('../views/admin/AdminUsers.vue'),
+      meta: { requiresAuth: true, requiresAdmin: true },
+    },
+    {
+      path: '/admin/categories',
+      name: 'admin-categories',
+      component: () => import('../views/admin/AdminCategories.vue'),
       meta: { requiresAuth: true, requiresAdmin: true },
     },
   ],

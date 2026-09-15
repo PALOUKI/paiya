@@ -1,5 +1,7 @@
 package com.nitch_corp.paiya.shared.config;
 
+import com.nitch_corp.paiya.events.domain.model.Category;
+import com.nitch_corp.paiya.events.infrastructure.CategoryRepository;
 import com.nitch_corp.paiya.shared.securite.user.entities.User;
 import com.nitch_corp.paiya.shared.securite.user.repositories.UserRepository;
 import com.nitch_corp.paiya.shared.utils.constantSecurities.TypeRole;
@@ -9,6 +11,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.UUID;
 
 @Component
@@ -17,6 +20,7 @@ import java.util.UUID;
 public class DataInitializer implements CommandLineRunner {
 
     private final UserRepository userRepository;
+    private final CategoryRepository categoryRepository;
     private final PasswordEncoder passwordEncoder;
 
     @Override
@@ -42,6 +46,22 @@ public class DataInitializer implements CommandLineRunner {
             log.info("  Email    : admin@paiya.com");
             log.info("  Password : Admin@1234");
             log.info("============================================================");
+        }
+
+        if (categoryRepository.count() == 0) {
+            List<String> defaultCategories = List.of(
+                "Concert", "Conference", "Workshop", "Meetup",
+                "Festival", "Exposition", "Sport", "Gastronomie",
+                "Charite", "Business", "Education", "Art & Culture"
+            );
+            for (String name : defaultCategories) {
+                Category cat = Category.builder()
+                    .trackingId(UUID.randomUUID())
+                    .name(name)
+                    .build();
+                categoryRepository.save(cat);
+            }
+            log.info("Categories par defaut creees : {}", defaultCategories.size());
         }
     }
 }

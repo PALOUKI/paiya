@@ -6,6 +6,7 @@ import com.nitch_corp.paiya.shared.utils.BaseEntity;
 import com.nitch_corp.paiya.shared.securite.user.entities.User;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -28,7 +29,7 @@ public class Events extends BaseEntity {
     @Column(nullable = false,length = 50)
     private String name;
 
-    @Column(nullable = false, length = 500)
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String description;
 
     @Column(nullable = false)
@@ -41,7 +42,12 @@ public class Events extends BaseEntity {
     private LocalDateTime endDateTime;
 
     @ElementCollection(fetch = FetchType.EAGER)
-    private List<String> images;
+    @Builder.Default
+    private List<String> images = new ArrayList<>();
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id")
+    private Category category;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "organizer_id", nullable = false)

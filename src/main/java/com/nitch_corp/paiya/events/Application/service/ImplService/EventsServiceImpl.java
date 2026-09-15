@@ -7,7 +7,9 @@ import com.nitch_corp.paiya.events.Application.dtos.response.EventsResponse;
 import com.nitch_corp.paiya.events.Application.mappers.EventsMapper;
 import com.nitch_corp.paiya.events.Application.service.EventsService;
 import com.nitch_corp.paiya.events.domain.exception.EventNotFoundException;
+import com.nitch_corp.paiya.events.domain.model.Category;
 import com.nitch_corp.paiya.events.domain.model.Events;
+import com.nitch_corp.paiya.events.infrastructure.CategoryRepository;
 import com.nitch_corp.paiya.events.infrastructure.EventsRepository;
 import com.nitch_corp.paiya.shared.external.storage.LocalFileService;
 import com.nitch_corp.paiya.shared.securite.user.entities.User;
@@ -28,16 +30,21 @@ public class EventsServiceImpl implements EventsService {
     private final EventsMapper eventsMapper;
     private final LocalFileService localFileService;
     private final UserRepository userRepository;
+    private final CategoryRepository categoryRepository;
 
     public EventsRepository getEventsRepository() {
         return eventsRepository;
     }
 
     @Override
+    @Transactional
     public EventsResponse createEvent(EventsRequest request, List<MultipartFile> images) {
         log.info("Creating event: {}", request);
 
         Events event = eventsMapper.toEntity(request);
+        if (event.getImages() == null) {
+            event.setImages(new ArrayList<>());
+        }
         Events savedEvent = eventsRepository.save(event);
 
         return eventsMapper.toResponse(savedEvent);
@@ -97,6 +104,47 @@ public class EventsServiceImpl implements EventsService {
 
     @Override
     @Transactional
+    public EventsResponse updateEventWithPhotos(UUID trackingId, EventsRequest request, List<String> keptImages, List<MultipartFile> photos) {
+        log.info("Updating event {} with photos", trackingId);
+
+        Events existingEvent = (Events) eventsRepository.getEventsByTrackingId(trackingId)
+                .orElseThrow(() -> new EventNotFoundException("Event not found with trackingId: " + trackingId));
+
+        existingEvent.setName(request.name());
+        existingEvent.setDescription(request.description());
+        existingEvent.setCapacity(request.capacity());
+        existingEvent.setStartDateTime(request.startDateTime());
+        existingEvent.setEndDateTime(request.endDateTime());
+
+        if (request.categoryId() != null) {
+            Category category = categoryRepository.findByTrackingId(request.categoryId()).orElse(null);
+            existingEvent.setCategory(category);
+        } else {
+            existingEvent.setCategory(null);
+        }
+
+        // Start with kept images (existing images the frontend wants to keep)
+        List<String> finalImages = keptImages != null ? new ArrayList<>(keptImages) : new ArrayList<>();
+
+        // Upload new photos and add their URLs
+        if (photos != null && !photos.isEmpty()) {
+            log.info("Uploading {} new photos for event {}", photos.size(), trackingId);
+            List<LocalFileService.FileUploadResponse> uploadResponses = localFileService.uploadMultipleFiles(photos, "images");
+            List<String> newUrls = uploadResponses.stream()
+                    .map(LocalFileService.FileUploadResponse::getFileUrl)
+                    .collect(Collectors.toList());
+            log.info("New photo URLs: {}", newUrls);
+            finalImages.addAll(newUrls);
+        }
+
+        log.info("Final images list ({} items): {}", finalImages.size(), finalImages);
+        existingEvent.setImages(finalImages);
+        Events updatedEvent = eventsRepository.save(existingEvent);
+        return eventsMapper.toResponse(updatedEvent);
+    }
+
+    @Override
+    @Transactional
     public void deleteEvent(UUID trackingId) {
         log.info("Deleting event with trackingId: {}", trackingId);
 
@@ -122,25 +170,39 @@ public class EventsServiceImpl implements EventsService {
     public EventsResponse createEventWithPhotos(EventsRequest request, List<MultipartFile> images) {
         log.info("Creating event with photos: {}", request);
 
-        EventsResponse event = createEvent(request, images);
-
+        // Upload images first to get URLs
+        List<String> imageUrls = new ArrayList<>();
         if (images != null && !images.isEmpty()) {
-            Events savedEvent = (Events) eventsRepository.getEventsByTrackingId(event.trackingId())
-                    .orElseThrow(() -> new EventNotFoundException("Event not found with trackingId: " + event.trackingId()));
-
+            log.info("Uploading {} images", images.size());
             List<LocalFileService.FileUploadResponse> uploadResponses = localFileService.uploadMultipleFiles(images, "images");
-
-            List<String> photoUrls = uploadResponses.stream()
+            imageUrls = uploadResponses.stream()
                     .map(LocalFileService.FileUploadResponse::getFileUrl)
                     .collect(Collectors.toList());
-
-            savedEvent.setImages(photoUrls);
-            Events updatedEvent = eventsRepository.save(savedEvent);
-
-            return eventsMapper.toResponse(updatedEvent);
+            log.info("Uploaded image URLs: {}", imageUrls);
         }
 
-        return event;
+        // Create the entity directly (avoid double-save)
+        User organizer = userRepository.findByTrackingId(request.organizerId())
+                .orElseThrow(() -> new IllegalArgumentException("Organizer not found with ID: " + request.organizerId()));
+
+        Events event = new Events();
+        event.setTrackingId(UUID.randomUUID());
+        event.setName(request.name());
+        event.setDescription(request.description());
+        event.setCapacity(request.capacity());
+        event.setStartDateTime(request.startDateTime());
+        event.setEndDateTime(request.endDateTime());
+        event.setImages(imageUrls);
+        event.setOrganizer(organizer);
+
+        if (request.categoryId() != null) {
+            Category category = categoryRepository.findByTrackingId(request.categoryId()).orElse(null);
+            event.setCategory(category);
+        }
+
+        Events savedEvent = eventsRepository.save(event);
+        log.info("Event created with {} images", savedEvent.getImages().size());
+        return eventsMapper.toResponse(savedEvent);
     }
 
     @Override

@@ -104,4 +104,17 @@ public class UserController {
     public ResponseEntity<List<UserResponse>> getUsersByRole(@PathVariable String role) {
         return ResponseEntity.ok(userService.getUsersByRole(role));
     }
+
+    @DeleteMapping("/{trackingId}")
+    @Operation(summary = "Delete a user", description = "Deletes a user by trackingId (admin only)")
+    public ResponseEntity<?> deleteUser(@PathVariable UUID trackingId) {
+        try {
+            userService.deleteUser(trackingId);
+            return ResponseEntity.ok(Map.of("message", "Utilisateur supprimé"));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
+        } catch (RuntimeException e) {
+            return ResponseEntity.notFound().build();
+        }
+    }
 }

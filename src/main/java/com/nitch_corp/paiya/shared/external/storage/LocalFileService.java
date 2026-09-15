@@ -23,6 +23,10 @@ public class LocalFileService {
 
     private static final DateTimeFormatter TIMESTAMP_FORMATTER = DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss");
 
+    private Path getUploadPath() {
+        return Paths.get(uploadDir).toAbsolutePath();
+    }
+
     public FileUploadResponse uploadFile(MultipartFile file, String fileType) {
         return uploadFile(file, fileType, null);
     }
@@ -30,11 +34,11 @@ public class LocalFileService {
     public FileUploadResponse uploadFile(MultipartFile file, String fileType, String customFileName) {
         try {
             String fileName = customFileName != null ? customFileName : generateUniqueFileName(file.getOriginalFilename());
-            Path typeDir = Paths.get(uploadDir, fileType);
+            Path typeDir = getUploadPath().resolve(fileType);
             Files.createDirectories(typeDir);
 
             Path filePath = typeDir.resolve(fileName);
-            file.transferTo(filePath.toFile());
+            Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
 
             String fileUrl = "/api/files/" + fileType + "/" + fileName;
 
@@ -60,16 +64,16 @@ public class LocalFileService {
             try {
                 results.add(uploadFile(file, fileType));
             } catch (Exception e) {
-                log.error("Erreur upload fichier {}: {}", file.getOriginalFilename(), e.getMessage());
+                log.error("Erreur upload fichier {}: {}", file.getOriginalFilename(), e.getMessage(), e);
             }
         }
-        log.info("{} fichiers uploadés dans {}", results.size(), fileType);
+        log.info("{} fichiers uploadés sur {} dans {}", results.size(), files.size(), fileType);
         return results;
     }
 
     public boolean deleteFile(String fileName, String fileType) {
         try {
-            Path filePath = Paths.get(uploadDir, fileType, fileName);
+            Path filePath = getUploadPath().resolve(fileType).resolve(fileName);
             boolean deleted = Files.deleteIfExists(filePath);
             if (deleted) {
                 log.info("Fichier supprimé: {}", filePath);
@@ -88,13 +92,13 @@ public class LocalFileService {
     }
 
     public boolean fileExists(String fileName, String fileType) {
-        Path filePath = Paths.get(uploadDir, fileType, fileName);
+        Path filePath = getUploadPath().resolve(fileType).resolve(fileName);
         return Files.exists(filePath);
     }
 
     public List<FileMetadata> listFiles(String fileType) {
         List<FileMetadata> files = new ArrayList<>();
-        Path typeDir = Paths.get(uploadDir, fileType);
+        Path typeDir = getUploadPath().resolve(fileType);
         if (!Files.exists(typeDir)) {
             return files;
         }
@@ -118,7 +122,7 @@ public class LocalFileService {
 
     public byte[] downloadFileAsBytes(String fileName, String fileType) {
         try {
-            Path filePath = Paths.get(uploadDir, fileType, fileName);
+            Path filePath = getUploadPath().resolve(fileType).resolve(fileName);
             return Files.readAllBytes(filePath);
         } catch (IOException e) {
             log.error("Erreur téléchargement fichier: {}", e.getMessage(), e);

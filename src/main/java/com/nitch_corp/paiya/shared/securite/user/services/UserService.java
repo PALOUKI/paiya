@@ -15,5 +15,6 @@ public interface UserService {
     UserResponse updateUserEtat(UUID trackingId, boolean etat);
     List<UserResponse> getAllUsers();
     List<UserResponse> getUsersByRole(String role);
+    void deleteUser(UUID trackingId);
 
 }

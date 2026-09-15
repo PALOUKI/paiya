@@ -55,13 +55,15 @@ const route = useRoute()
 const authStore = useAuthStore()
 
 const showNavbar = computed(() => {
-  const authPaths = ['/login', '/register']
-  return !authPaths.includes(route.path)
+  const noNavPaths = ['/login', '/register']
+  const isDashRoute = route.path.startsWith('/admin') || route.path.startsWith('/dashboard')
+  return !noNavPaths.includes(route.path) && !isDashRoute
 })
 
 const showMobileNav = computed(() => {
-  const authPaths = ['/login', '/register']
-  return !authPaths.includes(route.path)
+  const noNavPaths = ['/login', '/register']
+  const isDashRoute = route.path.startsWith('/admin') || route.path.startsWith('/dashboard')
+  return !noNavPaths.includes(route.path) && !isDashRoute
 })
 
 onMounted(async () => {

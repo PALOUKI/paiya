@@ -35,7 +35,10 @@ public record EventsRequest(
 
         @NotNull
         @JsonProperty("organizerId")
-        UUID organizerId
+        UUID organizerId,
+
+        @JsonProperty("categoryId")
+        UUID categoryId
 ) {
 
 }

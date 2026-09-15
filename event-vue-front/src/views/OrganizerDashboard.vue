@@ -1,14 +1,8 @@
 <template>
-  <div class="min-h-screen bg-gray-50 pt-20 lg:pt-24">
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <!-- Header -->
-      <div class="mb-8">
-        <h1 class="text-2xl font-extrabold text-gray-900">Tableau de bord</h1>
-        <p class="text-sm text-gray-500 mt-1">Bienvenue, {{ authStore.user?.firstName }} {{ authStore.user?.lastName }}</p>
-      </div>
-
+  <OrganizerLayout>
+    <div class="space-y-6">
       <!-- Status Banner for inactive accounts -->
-      <div v-if="!authStore.user?.actif" class="mb-6 bg-amber-50 border border-amber-200 rounded-xl p-4">
+      <div v-if="!authStore.user?.actif" class="bg-amber-50 border border-amber-200 rounded-xl p-4">
         <div class="flex items-center gap-3">
           <svg class="w-5 h-5 text-amber-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/>
@@ -21,9 +15,9 @@
       </div>
 
       <!-- Stats -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
-          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Mes événements</p>
+          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Mes evenements</p>
           <p class="text-3xl font-extrabold text-gray-900 mt-2">{{ stats.events }}</p>
         </div>
         <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
@@ -51,7 +45,7 @@
               </svg>
             </div>
             <div>
-              <p class="text-sm font-bold text-gray-900">Voir les événements</p>
+              <p class="text-sm font-bold text-gray-900">Voir les evenements</p>
               <p class="text-xs text-gray-500">Parcourir le catalogue</p>
             </div>
           </router-link>
@@ -63,19 +57,20 @@
               </svg>
             </div>
             <div>
-              <p class="text-sm font-bold text-gray-900">Créer un événement</p>
-              <p class="text-xs text-gray-500">Bientôt disponible</p>
+              <p class="text-sm font-bold text-gray-900">Creer un evenement</p>
+              <p class="text-xs text-gray-500">Bientot disponible</p>
             </div>
           </div>
         </div>
       </div>
-    </main>
-  </div>
+    </div>
+  </OrganizerLayout>
 </template>
 
 <script setup lang="ts">
 import { reactive } from 'vue'
 import { useAuthStore } from '@/stores/auth'
+import OrganizerLayout from '@/layouts/OrganizerLayout.vue'
 
 const authStore = useAuthStore()
 

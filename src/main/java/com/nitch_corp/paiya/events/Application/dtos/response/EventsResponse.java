@@ -39,6 +39,12 @@ public record EventsResponse(
         String organizerName,
 
         @JsonProperty("organizerEmail")
-        String organizerEmail
+        String organizerEmail,
+
+        @JsonProperty("categoryId")
+        UUID categoryId,
+
+        @JsonProperty("categoryName")
+        String categoryName
 
 ) {}

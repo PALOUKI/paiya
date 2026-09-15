@@ -40,6 +40,12 @@ export const useAuthStore = defineStore('users', {
         this.loading = true
         this.error = null
         const response = await authService.loginUser(request)
+
+        if (!response.actif) {
+          this.error = 'Votre compte est en attente de validation par l\'administrateur.'
+          return
+        }
+
         this.token = response.token
         this.refreshToken = response.refreshToken
         this.user = {

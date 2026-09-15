@@ -224,22 +224,20 @@
 
     <!-- Detail Page (Pro Style) -->
       <div v-else-if="activePage === 'detail-page' && eventStore.currentEvent" class="animate-rise bg-bg">
-      <div class="relative min-h-[40vh] lg:min-h-[50vh] overflow-hidden">
+      <div class="relative h-[55vh] sm:h-[60vh] lg:h-[70vh] overflow-hidden">
         <div class="absolute inset-0 flex transition-transform duration-500 ease-out"
           :style="{ transform: `translateX(-${currentImageIndex * 100}%)` }">
           <template v-if="images.length > 0">
             <img v-for="(img, i) in images" :key="i"
               :src="img"
               :alt="eventStore.currentEvent.name"
-              class="h-full w-full object-cover flex-shrink-0"
-              style="min-width: 100%;"
+              class="w-full h-full object-cover flex-shrink-0"
             />
           </template>
           <img v-else
             src="https://images.pexels.com/photos/22555266/pexels-photo-22555266.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=600&w=800"
             :alt="eventStore.currentEvent.name"
-            class="h-full w-full object-cover flex-shrink-0"
-            style="min-width: 100%;"
+            class="w-full h-full object-cover flex-shrink-0"
           />
         </div>
 

@@ -80,6 +80,7 @@ public class EventsController {
             @RequestParam("startDateTime") String startDateTimeStr,
             @RequestParam("endDateTime") String endDateTimeStr,
             @RequestParam("organizerId") UUID organizerId,
+            @RequestParam(value = "categoryId", required = false) UUID categoryId,
             @RequestParam(value = "images", required = false) List<MultipartFile> images) {
 
         log.info("Creating event: {}", name);
@@ -97,7 +98,8 @@ public class EventsController {
                     startDateTime,
                     endDateTime,
                     null, // Les images seront gérées via MultipartFile
-                    organizerId
+                    organizerId,
+                    categoryId
             );
 
             EventsResponse eventsResponse = eventsService.createEventWithPhotos(request, images);
@@ -114,24 +116,46 @@ public class EventsController {
 
 
 
-    @PutMapping("/update/{trackingId}")
-    @Operation(summary = "Mettre à jour un événement", description = "Met à jour les informations d'un événement existant")
+    @PutMapping(value = "/update/{trackingId}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @Operation(summary = "Mettre à jour un événement", description = "Met à jour les informations d'un événement existant avec images optionnelles")
     @ApiResponse(responseCode = "200", description = "Événement mis à jour avec succès")
     @ApiResponse(responseCode = "404", description = "Événement non trouvé")
     public ResponseEntity<EventsResponse> updateEvent(
             @PathVariable UUID trackingId,
-            @Valid @RequestBody EventsRequest request) {
+            @RequestParam("name") String name,
+            @RequestParam("description") String description,
+            @RequestParam("capacity") int capacity,
+            @RequestParam("startDateTime") String startDateTimeStr,
+            @RequestParam("endDateTime") String endDateTimeStr,
+            @RequestParam(value = "categoryId", required = false) UUID categoryId,
+            @RequestParam(value = "keptImages", required = false) List<String> keptImages,
+            @RequestParam(value = "images", required = false) List<MultipartFile> images) {
+
         log.info("Updating event with trackingId: {}", trackingId);
         try {
-            EventsResponse updatedEvent = eventsService.updateEvent(trackingId, request);
+            LocalDateTime startDateTime = LocalDateTime.parse(startDateTimeStr);
+            LocalDateTime endDateTime = LocalDateTime.parse(endDateTimeStr);
+
+            EventsRequest request = new EventsRequest(
+                    name,
+                    description,
+                    capacity,
+                    startDateTime,
+                    endDateTime,
+                    null,
+                    null,
+                    categoryId
+            );
+
+            EventsResponse updatedEvent = eventsService.updateEventWithPhotos(trackingId, request, keptImages, images);
             log.info("Event updated successfully with trackingId: {}", trackingId);
             return ResponseEntity.ok(updatedEvent);
         } catch (IllegalArgumentException e) {
             log.error("Invalid request for updating event: {}", e.getMessage());
             return ResponseEntity.badRequest().build();
         } catch (Exception e) {
-            log.error("Error updating event with trackingId: {}", trackingId);
-            return ResponseEntity.notFound().build();
+            log.error("Error updating event with trackingId: {}", e.getMessage(), e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 

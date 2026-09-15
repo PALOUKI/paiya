@@ -11,6 +11,12 @@ public class JavaConstant {
             "/api/user/login",
             "/api/test/qrcode/**",
             "/api/user/etat/**",
+            "/api/events/all",
+            "/api/events/test",
+            "/api/events/*",
+            "/api/events/*/images",
+            "/api/event-categories/**",
+            "/api/files/**",
             "/ping",
             "/status",
             "/",
@@ -24,10 +30,6 @@ public class JavaConstant {
 
     // URLs pour utilisateurs authentifiés
     public static final String[] AUTHENTICATED_URLS = {
-            "/api/events/all",
-            "/api/events/test",
-            "/api/events/*",
-            "/api/events/*/images",
             "/api/events/organizer/**",
             "/api/ticket_template/get/**",
             "/api/ticket_template/getAllForOne/**",
@@ -54,6 +56,7 @@ public class JavaConstant {
             "/api/system/**",
             "/api/sensitive/**",
             "/api/user/all",
-            "/api/user/role/**"
+            "/api/user/role/**",
+            "/api/user/*"
     };
 }

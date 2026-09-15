@@ -35,6 +35,16 @@
               {{ item.badge }}
             </span>
           </router-link>
+          <a
+            href="/"
+            target="_blank"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-400 hover:text-white hover:bg-white/5 transition-all duration-200"
+          >
+            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+            </svg>
+            <span>Voir le site</span>
+          </a>
         </nav>
 
         <!-- User section -->
@@ -59,24 +69,6 @@
 
     <!-- Main content -->
     <div class="flex-1 flex flex-col min-w-0">
-      <!-- Top bar -->
-      <header class="sticky top-0 z-30 bg-white border-b border-gray-200 px-4 sm:px-6 py-3 flex items-center gap-4">
-        <button @click="sidebarOpen = !sidebarOpen" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors">
-          <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-        </button>
-        <h1 class="text-lg font-bold text-gray-900">{{ pageTitle }}</h1>
-        <div class="ml-auto flex items-center gap-3">
-          <router-link to="/" class="text-sm text-gray-500 hover:text-orange-500 transition-colors flex items-center gap-1">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-            </svg>
-            Site public
-          </router-link>
-        </div>
-      </header>
-
       <!-- Page content -->
       <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
         <slot />
@@ -108,6 +100,7 @@ const pageTitle = computed(() => {
     '/admin/organizers': 'Gestion des organisateurs',
     '/admin/events': 'Gestion des événements',
     '/admin/users': 'Gestion des utilisateurs',
+    '/admin/categories': 'Categories',
   }
   return titles[route.path] || 'Admin'
 })
@@ -133,6 +126,11 @@ const navItems = computed(() => [
     to: '/admin/users',
     label: 'Utilisateurs',
     icon: '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>',
+  },
+  {
+    to: '/admin/categories',
+    label: 'Categories',
+    icon: '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z"/></svg>',
   },
 ])
 

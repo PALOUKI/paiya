@@ -21,6 +21,8 @@ public interface EventsService {
 
     EventsResponse updateEvent(UUID trackingId, EventsRequest request);
 
+    EventsResponse updateEventWithPhotos(UUID trackingId, EventsRequest request, List<String> keptImages, List<MultipartFile> photos);
+
     void deleteEvent(UUID trackingId);
 
 

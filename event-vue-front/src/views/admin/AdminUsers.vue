@@ -61,9 +61,16 @@
                   <button
                     v-if="user.actif && user.role !== 'TITAN_ADMIN'"
                     @click="deactivate(user.trackingId)"
-                    class="px-3 py-1.5 bg-red-50 text-red-500 text-xs font-semibold rounded-lg hover:bg-red-100 transition-colors"
+                    class="px-3 py-1.5 bg-red-50 text-red-500 text-xs font-semibold rounded-lg hover:bg-red-100 transition-colors mr-2"
                   >
                     Désactiver
+                  </button>
+                  <button
+                    v-if="user.role !== 'TITAN_ADMIN'"
+                    @click="confirmDelete(user)"
+                    class="px-3 py-1.5 bg-red-600 text-white text-xs font-semibold rounded-lg hover:bg-red-700 transition-colors"
+                  >
+                    Supprimer
                   </button>
                 </td>
               </tr>
@@ -78,6 +85,31 @@
       </div>
     </div>
   </AdminLayout>
+
+  <!-- Delete confirmation modal -->
+  <div v-if="showDeleteModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+    <div class="bg-white rounded-2xl p-6 max-w-sm w-full mx-4 shadow-xl">
+      <h3 class="text-lg font-bold text-gray-900 mb-2">Supprimer l'utilisateur</h3>
+      <p class="text-sm text-gray-500 mb-6">
+        Voulez-vous vraiment supprimer <strong>{{ userToDelete?.firstName }} {{ userToDelete?.lastName }}</strong> ?
+        Cette action est irréversible.
+      </p>
+      <div class="flex justify-end gap-3">
+        <button
+          @click="showDeleteModal = false"
+          class="px-4 py-2 text-sm font-semibold text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+        >
+          Annuler
+        </button>
+        <button
+          @click="executeDelete"
+          class="px-4 py-2 text-sm font-semibold text-white bg-red-600 rounded-lg hover:bg-red-700 transition-colors"
+        >
+          Supprimer
+        </button>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -87,6 +119,8 @@ import { useAdminStore } from '@/stores/admin'
 
 const adminStore = useAdminStore()
 const search = ref('')
+const showDeleteModal = ref(false)
+const userToDelete = ref<any>(null)
 
 const filteredUsers = computed(() => {
   if (!search.value) return adminStore.users
@@ -121,5 +155,17 @@ async function activate(trackingId: string) {
 
 async function deactivate(trackingId: string) {
   await adminStore.deactivateUser(trackingId)
+}
+
+function confirmDelete(user: any) {
+  userToDelete.value = user
+  showDeleteModal.value = true
+}
+
+async function executeDelete() {
+  if (!userToDelete.value) return
+  await adminStore.deleteUser(userToDelete.value.trackingId)
+  showDeleteModal.value = false
+  userToDelete.value = null
 }
 </script>

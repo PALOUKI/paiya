@@ -29,7 +29,7 @@
               </tr>
             </thead>
             <tbody class="divide-y divide-gray-50">
-              <tr v-for="event in filteredEvents" :key="event.trackingId" class="hover:bg-gray-50/50 transition-colors">
+              <tr v-for="event in filteredEvents" :key="event.uuid" class="hover:bg-gray-50/50 transition-colors">
                 <td class="px-6 py-4">
                   <div class="flex items-center gap-3">
                     <div v-if="event.images && event.images.length > 0" class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0">
@@ -118,7 +118,7 @@ function confirmDelete(event: any) {
 
 async function handleDelete() {
   if (eventToDelete.value) {
-    await adminStore.deleteEvent(eventToDelete.value.trackingId)
+    await adminStore.deleteEvent(eventToDelete.value.uuid)
     showDeleteModal.value = false
     eventToDelete.value = null
   }

@@ -4,7 +4,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import com.nitch_corp.paiya.events.Application.dtos.request.EventsRequest;
 import com.nitch_corp.paiya.events.Application.dtos.response.EventsResponse;
+import com.nitch_corp.paiya.events.domain.model.Category;
 import com.nitch_corp.paiya.events.domain.model.Events;
+import com.nitch_corp.paiya.events.infrastructure.CategoryRepository;
 import com.nitch_corp.paiya.shared.securite.user.entities.User;
 import com.nitch_corp.paiya.shared.securite.user.repositories.UserRepository;
 import org.springframework.stereotype.Component;
@@ -19,6 +21,7 @@ import java.util.UUID;
 public class EventsMapper {
 
     private final UserRepository userRepository;
+    private final CategoryRepository categoryRepository;
 
     public EventsResponse toResponse(Events event) {
         if (event == null) {
@@ -57,6 +60,18 @@ public class EventsMapper {
                 event.getTrackingId(), e.getMessage());
         }
 
+        UUID categoryId = null;
+        String categoryName = null;
+        try {
+            if (event.getCategory() != null) {
+                categoryId = event.getCategory().getTrackingId();
+                categoryName = event.getCategory().getName();
+            }
+        } catch (Exception e) {
+            log.error("Erreur lors du chargement de la categorie pour l'evenement {}: {}", 
+                event.getTrackingId(), e.getMessage());
+        }
+
         return EventsResponse.builder()
                 .trackingId(event.getTrackingId())
                 .name(event.getName())
@@ -68,6 +83,8 @@ public class EventsMapper {
                 .organizerId(organizerId)
                 .organizerName(organizerName.trim())
                 .organizerEmail(organizerEmail)
+                .categoryId(categoryId)
+                .categoryName(categoryName)
                 .build();
     }
 
@@ -85,10 +102,16 @@ public class EventsMapper {
         event.setName(request.name());
         event.setCapacity(request.capacity());
         event.setDescription(request.description());
-        event.setImages(request.images());
+        event.setImages(request.images() != null ? new ArrayList<>(request.images()) : new ArrayList<>());
         event.setStartDateTime(request.startDateTime());
         event.setEndDateTime(request.endDateTime());
         event.setOrganizer(organizer);
+
+        if (request.categoryId() != null) {
+            Category category = categoryRepository.findByTrackingId(request.categoryId())
+                    .orElse(null);
+            event.setCategory(category);
+        }
 
         return event;
     }
@@ -107,7 +130,7 @@ public class EventsMapper {
         event.setName(response.name());
         event.setCapacity(response.capacity());
         event.setDescription(response.description());
-        event.setImages(response.images());
+        event.setImages(response.images() != null ? new ArrayList<>(response.images()) : new ArrayList<>());
         event.setStartDateTime(response.startDateTime());
         event.setEndDateTime(response.endDateTime());
         event.setOrganizer(organizer);

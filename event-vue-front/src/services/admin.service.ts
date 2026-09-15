@@ -33,5 +33,9 @@ export const adminService = {
   async getAllEvents(): Promise<any[]> {
     const response = await apiClient.get('/events/all')
     return response.data
+  },
+
+  async deleteUser(trackingId: string): Promise<void> {
+    await apiClient.delete(`/user/${trackingId}`)
   }
 }
